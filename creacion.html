@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Creación y Modificación de Tablas</title>
+        <link rel="stylesheet" href="./ESTRUCTURA DE DATOS RELACIONALES.css">
+    </head>
+    <body>
+        <div class="progress-bar" id="progressBar"></div>
+
+        <div class="presentation">
+
+            <!-- SLIDE 1: PORTADA -->
+            <div class="slide">
+                <div class="cover-slide">
+                    <div class="logo-container">
+                        <img src="/sustantiva.png" alt="Bootcamp Academy">
+                    </div>
+                    <h1>DDL - Data Definition Language</h1>
+                    <h2 style="color: #f78a42;">Creación y Modificación de
+                        Tablas</h2>
+
+                    <div style="margin-top: 50px;">
+                        <span class="badge">CREATE TABLE</span>
+                        <span class="badge">ALTER TABLE</span>
+                        <span class="badge">DROP TABLE</span>
+                        <span class="badge">TRUNCATE</span>
+                        <span class="badge">Constraints</span>
+                    </div>
+                </div>
+            </div>
+            <!-- SLIDE 2: AGENDA -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Agenda</div>
+                    <h1>Contenidos del Módulo</h1>
+                </div>
+                <div class="content">
+                    <h2 style="text-align: center; margin-bottom: 40px;">¿Qué
+                        aprenderemos hoy?</h2>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">1️⃣
+                                    CREATE TABLE</h3>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8;">
+                                    <li>Sintaxis completa</li>
+                                    <li>Tipos de datos</li>
+                                    <li>Constraints (PK, FK, CHECK, etc.)</li>
+                                    <li>Ejercicio práctico</li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">2️⃣
+                                    ALTER TABLE</h3>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8;">
+                                    <li>Agregar/Eliminar columnas</li>
+                                    <li>Modificar tipos de datos</li>
+                                    <li>Agregar/Eliminar constraints</li>
+                                    <li>Renombrar elementos</li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">3️⃣
+                                    DROP y TRUNCATE</h3>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8;">
+                                    <li>Diferencias DROP vs TRUNCATE</li>
+                                    <li>DROP CASCADE vs RESTRICT</li>
+                                    <li>Orden correcto de eliminación</li>
+                                    <li>Ejercicio práctico</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="highlight-box"
+                                style="margin-bottom: 30px;">
+                                <h3 style="color: white; margin-top: 0;">🎯
+                                    Objetivos de Aprendizaje</h3>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 2; margin: 15px 0;">
+                                    <li>Crear tablas con estructura
+                                        completa</li>
+                                    <li>Aplicar constraints correctamente</li>
+                                    <li>Modificar tablas existentes</li>
+                                    <li>Eliminar datos y tablas de forma
+                                        segura</li>
+                                    <li>Manejar dependencias entre tablas</li>
+                                </ul>
+                            </div>
+
+                            <div class="success-box">
+                                <h3 style="margin-top: 0;">📚 Estructura de la
+                                    Clase</h3>
+                                <div
+                                    style="font-size: 16px; line-height: 2; margin: 10px 0;">
+                                    <strong>Teoría:</strong> Explicación con
+                                    ejemplos<br>
+                                    <strong>Ejercicios:</strong> Práctica
+                                    guiada<br>
+                                    <strong>Verificación:</strong> Revisar
+                                    resultados<br>
+                                    <strong>Buenas Prácticas:</strong> Tips
+                                    profesionales
+                                </div>
+                            </div>
+
+                            <div class="note-box" style="margin-top: 30px;">
+                                <h3 style="margin-top: 0;">💡 Requisitos
+                                    Previos</h3>
+                                <p style="font-size: 15px; margin: 10px 0;">
+                                    • Conocimientos básicos de SQL<br>
+                                    • PostgreSQL instalado<br>
+                                    • Base de datos tienda_tecnologia creada
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">2</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: TEORÍA CREATE TABLE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">CREATE TABLE</div>
+                    <h1>Sintaxis Completa</h1>
+                </div>
+                <div class="content">
+                    <h2>Crear tablas con estructura y constraints</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">📋 ¿Qué es
+                            CREATE TABLE?</h3>
+                        <p
+                            style="color: white; font-size: 18px; line-height: 1.8; margin: 15px 0;">
+                            Es el comando DDL que define la estructura de una
+                            tabla: columnas, tipos de datos y reglas
+                            (constraints).
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <h3
+                                style="color: var(--color-primary); margin-top: 0;">Sintaxis
+                                Básica</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">CREATE TABLE</span> nombre_tabla (</span>
+<span class="code-line">    columna1 TIPO <span class="code-tag">CONSTRAINT</span>,</span>
+<span class="code-line">    columna2 TIPO <span class="code-tag">CONSTRAINT</span>,</span>
+<span class="code-line">    columna3 TIPO,</span>
+<span class="code-line">    ...</span>
+<span class="code-line">    <span class="code-tag">CONSTRAINT</span> nombre_pk </span>
+<span class="code-line">        <span class="code-tag">PRIMARY KEY</span> (columna1),</span>
+<span class="code-line">    <span class="code-tag">CONSTRAINT</span> nombre_fk </span>
+<span class="code-line">        <span class="code-tag">FOREIGN KEY</span> (columna2)</span>
+<span class="code-line">        <span class="code-tag">REFERENCES</span> otra_tabla(columna)</span>
+<span class="code-line">);</span></code></pre>
+                            </div>
+
+                            <h3
+                                style="color: var(--color-primary); margin-top: 30px;">Ejemplo
+                                Completo</h3>
+                            <div class="code-block" style="margin-top: 15px;">
+                                <pre><code class="code-line"><span class="code-tag">CREATE TABLE</span> empleados (</span>
+<span class="code-line">    id <span class="code-tag">SERIAL PRIMARY KEY</span>,</span>
+<span class="code-line">    rut <span class="code-tag">VARCHAR</span>(12) <span class="code-tag">UNIQUE NOT NULL</span>,</span>
+<span class="code-line">    nombre <span class="code-tag">VARCHAR</span>(100) <span class="code-tag">NOT NULL</span>,</span>
+<span class="code-line">    apellido <span class="code-tag">VARCHAR</span>(100) <span class="code-tag">NOT NULL</span>,</span>
+<span class="code-line">    email <span class="code-tag">VARCHAR</span>(150) <span class="code-tag">UNIQUE</span>,</span>
+<span class="code-line">    salario <span class="code-tag">NUMERIC</span>(10,2) <span class="code-tag">CHECK</span> (salario > 0),</span>
+<span class="code-line">    activo <span class="code-tag">BOOLEAN DEFAULT</span> <span class="code-value">true</span>,</span>
+<span class="code-line">    fecha_contrato <span class="code-tag">DATE DEFAULT CURRENT_DATE</span>,</span>
+<span class="code-line">    departamento_id <span class="code-tag">INTEGER</span>,</span>
+<span class="code-line">    <span class="code-tag">CONSTRAINT</span> fk_departamento</span>
+<span class="code-line">        <span class="code-tag">FOREIGN KEY</span> (departamento_id)</span>
+<span class="code-line">        <span class="code-tag">REFERENCES</span> departamentos(id)</span>
+<span class="code-line">        <span class="code-tag">ON DELETE RESTRICT</span></span>
+<span class="code-line">);</span></code></pre>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">Tipos
+                                    de Datos Comunes</h3>
+                                <div
+                                    style="color: white; font-size: 15px; margin: 10px 0; line-height: 1.8;">
+                                    <strong>Numéricos:</strong><br>
+                                    • INTEGER / INT<br>
+                                    • SERIAL (auto-incremento)<br>
+                                    • NUMERIC(p,s) / DECIMAL<br>
+                                    • REAL / DOUBLE PRECISION<br><br>
+
+                                    <strong>Texto:</strong><br>
+                                    • VARCHAR(n)<br>
+                                    • TEXT<br>
+                                    • CHAR(n)<br><br>
+
+                                    <strong>Fecha/Hora:</strong><br>
+                                    • DATE<br>
+                                    • TIME<br>
+                                    • TIMESTAMP<br><br>
+
+                                    <strong>Otros:</strong><br>
+                                    • BOOLEAN<br>
+                                    • JSON / JSONB
+                                </div>
+                            </div>
+
+                            <div class="note-box">
+                                <h3 style="margin-top: 0;">💡 Buenas
+                                    Prácticas</h3>
+                                <p
+                                    style="font-size: 15px; margin: 10px 0; line-height: 1.8;">
+                                    • Siempre usar PRIMARY KEY<br>
+                                    • Nombres en minúsculas y snake_case<br>
+                                    • NOT NULL en campos importantes<br>
+                                    • DEFAULT para valores por defecto<br>
+                                    • Documentar constraints con nombres claros
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">3</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: TEORÍA CONSTRAINTS -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Constraints</div>
+                    <h1>Restricciones de Integridad</h1>
+                </div>
+                <div class="content">
+                    <h2>Reglas que garantizan la calidad de los datos</h2>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">PRIMARY
+                                    KEY (PK)</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    Identifica de forma única cada fila. No
+                                    permite NULL ni duplicados.
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Forma 1: Inline</span>
+<span class="code-line">id <span class="code-tag">SERIAL PRIMARY KEY</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Forma 2: Al final</span></span>
+<span class="code-line"><span class="code-tag">CONSTRAINT</span> pk_empleados </span>
+<span class="code-line">    <span class="code-tag">PRIMARY KEY</span> (id)</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">FOREIGN
+                                    KEY (FK)</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    Establece relación con otra tabla. El valor
+                                    debe existir en la tabla referenciada.
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">CONSTRAINT</span> fk_departamento</span>
+<span class="code-line">    <span class="code-tag">FOREIGN KEY</span> (departamento_id)</span>
+<span class="code-line">    <span class="code-tag">REFERENCES</span> departamentos(id)</span>
+<span class="code-line">    <span class="code-tag">ON DELETE</span> CASCADE|RESTRICT|SET NULL</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none;">
+                                <h3
+                                    style="color: white; margin-top: 0;">UNIQUE</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    No permite valores duplicados (pero sí
+                                    permite NULL).
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line">email <span class="code-tag">VARCHAR</span>(150) <span class="code-tag">UNIQUE</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- O con nombre</span></span>
+<span class="code-line"><span class="code-tag">CONSTRAINT</span> uq_email <span class="code-tag">UNIQUE</span> (email)</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">NOT
+                                    NULL</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    Obliga a que la columna siempre tenga un
+                                    valor.
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line">nombre <span class="code-tag">VARCHAR</span>(100) <span class="code-tag">NOT NULL</span></span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0;">CHECK</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    Valida que los valores cumplan una
+                                    condición.
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line">edad <span class="code-tag">INTEGER CHECK</span> (edad >= 18)</span>
+<span class="code-line"></span>
+<span class="code-line">precio <span class="code-tag">NUMERIC CHECK</span> (precio > 0)</span>
+<span class="code-line"></span>
+<span class="code-line">estado <span class="code-tag">VARCHAR</span>(20) </span>
+<span class="code-line">    <span class="code-tag">CHECK</span> (estado <span class="code-tag">IN</span> (<span class="code-value">'ACTIVO'</span>,<span class="code-value">'INACTIVO'</span>))</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; border: none;">
+                                <h3
+                                    style="color: #333; margin-top: 0;">DEFAULT</h3>
+                                <p style="font-size: 16px; margin: 10px 0;">
+                                    Asigna un valor por defecto si no se
+                                    especifica.
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line">activo <span class="code-tag">BOOLEAN DEFAULT</span> <span class="code-value">true</span></span>
+<span class="code-line"></span>
+<span class="code-line">fecha <span class="code-tag">DATE DEFAULT CURRENT_DATE</span></span>
+<span class="code-line"></span>
+<span class="code-line">cantidad <span class="code-tag">INTEGER DEFAULT</span> 1</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Importante</h3>
+                        <p style="font-size: 16px; margin: 10px 0;">
+                            • PRIMARY KEY = UNIQUE + NOT NULL<br>
+                            • FK requiere que la tabla referenciada ya
+                            exista<br>
+                            • CHECK se valida en cada INSERT/UPDATE<br>
+                            • DEFAULT solo se aplica si no se proporciona valor
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">4</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: EJERCICIO CREATE TABLE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Creación</div>
+                    <h1>Crear Sistema de Biblioteca</h1>
+                </div>
+                <div class="content">
+                    <h2>CREATE TABLE con constraints completos</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">📚
+                            Escenario</h3>
+                        <p
+                            style="color: white; font-size: 18px; line-height: 1.8; margin: 15px 0;">
+                            Necesitas crear la base de datos para una
+                            biblioteca. Debes crear <strong>3 tablas
+                                relacionadas</strong>:
+                            autores, libros y prestamos. Cada tabla debe tener
+                            sus constraints (PK, FK, CHECK, NOT NULL, UNIQUE,
+                            DEFAULT).
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">TAREA
+                                    1: Tabla autores</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Columnas necesarias:</strong>
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>id:</strong> SERIAL, PRIMARY
+                                        KEY</li>
+                                    <li><strong>nombre:</strong> VARCHAR(100),
+                                        NOT NULL</li>
+                                    <li><strong>apellido:</strong> VARCHAR(100),
+                                        NOT NULL</li>
+                                    <li><strong>nacionalidad:</strong>
+                                        VARCHAR(50)</li>
+                                    <li><strong>fecha_nacimiento:</strong>
+                                        DATE</li>
+                                    <li><strong>email:</strong> VARCHAR(150),
+                                        UNIQUE</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="background: rgba(255,255,255,0.2); margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: white; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Pista:</strong> PRIMARY KEY
+                                        se puede definir inline en la columna o
+                                        al final con CONSTRAINT
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">TAREA
+                                    2: Tabla libros</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Columnas necesarias:</strong>
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>id:</strong> SERIAL, PRIMARY
+                                        KEY</li>
+                                    <li><strong>titulo:</strong> VARCHAR(200),
+                                        NOT NULL</li>
+                                    <li><strong>autor_id:</strong> INTEGER, FK →
+                                        autores(id)</li>
+                                    <li><strong>isbn:</strong> VARCHAR(13),
+                                        UNIQUE, NOT NULL</li>
+                                    <li><strong>año_publicacion:</strong>
+                                        INTEGER, CHECK (año >= 1000 AND año <=
+                                        2025)</li>
+                                    <li><strong>genero:</strong>
+                                        VARCHAR(50)</li>
+                                    <li><strong>cantidad_ejemplares:</strong>
+                                        INTEGER, DEFAULT 1, CHECK (cantidad >=
+                                        0)</li>
+                                    <li><strong>disponible:</strong> BOOLEAN,
+                                        DEFAULT true</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="background: rgba(255,255,255,0.2); margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: white; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Pista:</strong> FK con ON
+                                        DELETE RESTRICT (no eliminar autor si
+                                        tiene libros)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">TAREA
+                                    3: Tabla prestamos</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Columnas necesarias:</strong>
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>id:</strong> SERIAL, PRIMARY
+                                        KEY</li>
+                                    <li><strong>libro_id:</strong> INTEGER, FK →
+                                        libros(id), NOT NULL</li>
+                                    <li><strong>nombre_usuario:</strong>
+                                        VARCHAR(150), NOT NULL</li>
+                                    <li><strong>fecha_prestamo:</strong> DATE,
+                                        DEFAULT CURRENT_DATE</li>
+                                    <li><strong>fecha_devolucion:</strong>
+                                        DATE</li>
+                                    <li><strong>estado:</strong> VARCHAR(20),
+                                        CHECK (estado IN ('ACTIVO', 'DEVUELTO',
+                                        'ATRASADO'))</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="background: rgba(255,255,255,0.2); margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: white; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Pista:</strong> FK con ON
+                                        DELETE CASCADE (si se elimina libro,
+                                        eliminar sus préstamos)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="success-box">
+                                <h3 style="margin-top: 0;">📝 Estructura de
+                                    CREATE TABLE</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">CREATE TABLE</span> nombre_tabla (</span>
+<span class="code-line">    columna1 TIPO <span class="code-tag">CONSTRAINT</span>,</span>
+<span class="code-line">    columna2 TIPO <span class="code-tag">CONSTRAINT</span>,</span>
+<span class="code-line">    ...</span>
+<span class="code-line">    <span class="code-tag">CONSTRAINT</span> nombre_pk <span class="code-tag">PRIMARY KEY</span> (columna),</span>
+<span class="code-line">    <span class="code-tag">CONSTRAINT</span> nombre_fk <span class="code-tag">FOREIGN KEY</span> (columna)</span>
+<span class="code-line">        <span class="code-tag">REFERENCES</span> tabla(columna)</span>
+<span class="code-line">        <span class="code-tag">ON DELETE</span> CASCADE|RESTRICT</span>
+<span class="code-line">);</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="warning-box" style="margin-top: 20px;">
+                                <h3 style="margin-top: 0;">⚠️ Orden de
+                                    creación</h3>
+                                <p style="font-size: 15px; margin: 10px 0;">
+                                    <strong>1.</strong> autores (no depende de
+                                    nadie)<br>
+                                    <strong>2.</strong> libros (depende de
+                                    autores)<br>
+                                    <strong>3.</strong> prestamos (depende de
+                                    libros)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">🎯
+                            Verificación</h3>
+                        <p
+                            style="color: white; font-size: 16px; margin: 10px 0;">
+                            Después de crear las 3 tablas, verifica con:<br>
+                            <code
+                                style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 3px;">\d
+                                nombre_tabla</code> (describe estructura)<br>
+                            <code
+                                style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 3px;">SELECT
+                                * FROM nombre_tabla;</code> (debe estar vacía)
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">5</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: TEORÍA ALTER TABLE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">ALTER TABLE</div>
+                    <h1>Modificar Estructura de Tablas</h1>
+                </div>
+                <div class="content">
+                    <h2>Cambiar tablas existentes sin perder datos</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">🔧 ¿Qué es
+                            ALTER TABLE?</h3>
+                        <p
+                            style="color: white; font-size: 18px; line-height: 1.8; margin: 15px 0;">
+                            Permite modificar la estructura de una tabla
+                            existente: agregar/eliminar columnas, cambiar tipos
+                            de datos,
+                            modificar constraints, renombrar elementos.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">Agregar
+                                    Columna</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">ADD COLUMN</span> telefono <span class="code-tag">VARCHAR</span>(15);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Con constraints</span></span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> productos</span>
+<span class="code-line"><span class="code-tag">ADD COLUMN</span> precio <span class="code-tag">NUMERIC</span>(10,2)</span>
+<span class="code-line">    <span class="code-tag">DEFAULT</span> 0</span>
+<span class="code-line">    <span class="code-tag">CHECK</span> (precio >= 0);</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0;">Eliminar
+                                    Columna</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">DROP COLUMN</span> telefono;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si tiene dependencias, usar CASCADE</span></span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">DROP COLUMN</span> telefono <span class="code-tag">CASCADE</span>;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #e8f4f8; color: #333; border: 1px solid #b8d4e0; margin-bottom: 20px;">
+                                <h3
+                                    style="color: #2c3e50; margin-top: 0;">Modificar
+                                    Tipo de Dato</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">ALTER COLUMN</span> nombre </span>
+<span class="code-line">    <span class="code-tag">TYPE VARCHAR</span>(150);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Con conversión explícita (USING)</span></span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> productos</span>
+<span class="code-line"><span class="code-tag">ALTER COLUMN</span> precio </span>
+<span class="code-line">    <span class="code-tag">TYPE INTEGER USING</span> precio::<span class="code-tag">INTEGER</span>;</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: #f0e8ff; color: #333; border: 1px solid #d4c5f9; margin-bottom: 20px;">
+                                <h3
+                                    style="color: #2c3e50; margin-top: 0;">Agregar/Eliminar
+                                    Constraints</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Agregar NOT NULL</span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">ALTER COLUMN</span> email </span>
+<span class="code-line">    <span class="code-tag">SET NOT NULL</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Eliminar NOT NULL</span></span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">ALTER COLUMN</span> email </span>
+<span class="code-line">    <span class="code-tag">DROP NOT NULL</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Agregar CHECK</span></span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> productos</span>
+<span class="code-line"><span class="code-tag">ADD CONSTRAINT</span> chk_stock </span>
+<span class="code-line">    <span class="code-tag">CHECK</span> (stock >= 0);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Eliminar constraint</span></span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> productos</span>
+<span class="code-line"><span class="code-tag">DROP CONSTRAINT</span> chk_stock;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #ffe8f5; color: #333; border: 1px solid #ffc1e3; margin-bottom: 20px;">
+                                <h3
+                                    style="color: #2c3e50; margin-top: 0;">Renombrar
+                                    Elementos</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Renombrar columna</span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">RENAME COLUMN</span> nombre <span class="code-tag">TO</span> nombre_completo;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Renombrar tabla</span></span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">RENAME TO</span> trabajadores;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #e8f8f5; color: #333; border: 1px solid #a8e6cf;">
+                                <h3
+                                    style="color: #2c3e50; margin-top: 0;">Modificar
+                                    DEFAULT</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Agregar DEFAULT</span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">ALTER COLUMN</span> activo </span>
+<span class="code-line">    <span class="code-tag">SET DEFAULT</span> <span class="code-value">true</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Eliminar DEFAULT</span></span>
+<span class="code-line"><span class="code-tag">ALTER TABLE</span> empleados</span>
+<span class="code-line"><span class="code-tag">ALTER COLUMN</span> activo </span>
+<span class="code-line">    <span class="code-tag">DROP DEFAULT</span>;</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Precauciones</h3>
+                        <p style="font-size: 16px; margin: 10px 0;">
+                            • No se puede agregar NOT NULL si ya hay valores
+                            NULL<br>
+                            • Cambiar tipo puede fallar si datos no son
+                            compatibles<br>
+                            • DROP COLUMN elimina datos permanentemente<br>
+                            • Siempre hacer backup antes de ALTER TABLE
+                            importante
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">6</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: EJERCICIO ALTER TABLE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Modificación</div>
+                    <h1>Modificar Sistema de Biblioteca</h1>
+                </div>
+                <div class="content">
+                    <h2>ALTER TABLE para adaptar estructura existente</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">🔧
+                            Escenario</h3>
+                        <p
+                            style="color: white; font-size: 18px; line-height: 1.8; margin: 15px 0;">
+                            Las tablas ya están creadas pero necesitas hacer
+                            <strong>modificaciones</strong>: agregar columnas
+                            nuevas,
+                            eliminar columnas innecesarias, modificar tipos de
+                            datos, agregar/eliminar constraints, y renombrar
+                            elementos.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">TAREA
+                                    1: Agregar columnas</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Modificaciones a realizar:</strong>
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>autores:</strong> Agregar
+                                        columna "biografia" (TEXT)</li>
+                                    <li><strong>libros:</strong> Agregar columna
+                                        "editorial" (VARCHAR(100))</li>
+                                    <li><strong>libros:</strong> Agregar columna
+                                        "precio" (NUMERIC(10,2), DEFAULT 0,
+                                        CHECK >= 0)</li>
+                                    <li><strong>prestamos:</strong> Agregar
+                                        columna "observaciones" (TEXT)</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="background: rgba(255,255,255,0.2); margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: white; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Sintaxis:</strong> ALTER
+                                        TABLE tabla ADD COLUMN columna TIPO
+                                        constraints;
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">TAREA
+                                    2: Eliminar columnas</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Columnas a eliminar:</strong>
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>autores:</strong> Eliminar
+                                        columna "fecha_nacimiento" (ya no se
+                                        usa)</li>
+                                    <li><strong>libros:</strong> Eliminar
+                                        columna "disponible" (se calcula
+                                        dinámicamente)</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="background: rgba(255,255,255,0.2); margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: white; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Sintaxis:</strong> ALTER
+                                        TABLE tabla DROP COLUMN columna;
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #e8f4f8; color: #333; border: 1px solid #b8d4e0;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">TAREA
+                                    3: Modificar tipos de datos</h3>
+                                <p
+                                    style="color: #333; font-size: 16px; margin: 10px 0;">
+                                    <strong>Cambios necesarios:</strong>
+                                </p>
+                                <ul
+                                    style="color: #333; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>autores.nombre:</strong>
+                                        VARCHAR(100) → VARCHAR(150)</li>
+                                    <li><strong>libros.isbn:</strong>
+                                        VARCHAR(13) → VARCHAR(17) (para ISBN-13
+                                        con guiones)</li>
+                                    <li><strong>libros.genero:</strong>
+                                        VARCHAR(50) → VARCHAR(80)</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: #333; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Sintaxis:</strong> ALTER
+                                        TABLE tabla ALTER COLUMN columna TYPE
+                                        nuevo_tipo;
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: #e8f8f5; color: #333; border: 1px solid #a8e6cf; margin-bottom: 20px;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">TAREA
+                                    4: Agregar constraints</h3>
+                                <p
+                                    style="color: #333; font-size: 16px; margin: 10px 0;">
+                                    <strong>Constraints a agregar:</strong>
+                                </p>
+                                <ul
+                                    style="color: #333; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>autores:</strong> NOT NULL en
+                                        columna "apellido"</li>
+                                    <li><strong>libros:</strong> CHECK en
+                                        "cantidad_ejemplares" (debe ser <=
+                                        100)</li>
+                                    <li><strong>prestamos:</strong> NOT NULL en
+                                        columna "estado"</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: #333; font-size: 14px; margin: 5px 0; line-height: 1.6;">
+                                        💡 <strong>Sintaxis:</strong><br>
+                                        • NOT NULL: ALTER COLUMN columna SET NOT
+                                        NULL<br>
+                                        • CHECK: ADD CONSTRAINT nombre CHECK
+                                        (condición)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #ffe8f5; color: #333; border: 1px solid #ffc1e3; margin-bottom: 20px;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">TAREA
+                                    5: Eliminar constraints</h3>
+                                <p
+                                    style="color: #333; font-size: 16px; margin: 10px 0;">
+                                    <strong>Constraints a eliminar:</strong>
+                                </p>
+                                <ul
+                                    style="color: #333; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>libros:</strong> Eliminar CHECK
+                                        de año_publicacion (muy
+                                        restrictivo)</li>
+                                    <li><strong>autores:</strong> Eliminar
+                                        UNIQUE de email (permitir
+                                        duplicados)</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: #333; font-size: 14px; margin: 5px 0; line-height: 1.6;">
+                                        💡 <strong>Pista:</strong> Primero debes
+                                        averiguar el nombre del constraint con
+                                        \d tabla, luego DROP CONSTRAINT
+                                        nombre_constraint
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #f0e8ff; color: #333; border: 1px solid #d4c5f9;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">TAREA
+                                    6: Renombrar elementos</h3>
+                                <p
+                                    style="color: #333; font-size: 16px; margin: 10px 0;">
+                                    <strong>Cambios de nombres:</strong>
+                                </p>
+                                <ul
+                                    style="color: #333; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>Columna:</strong> libros.genero
+                                        → categoria</li>
+                                    <li><strong>Tabla:</strong> prestamos →
+                                        prestamos_libros</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: #333; font-size: 14px; margin: 5px 0; line-height: 1.6;">
+                                        💡 <strong>Sintaxis:</strong><br>
+                                        • Columna: RENAME COLUMN viejo TO
+                                        nuevo<br>
+                                        • Tabla: ALTER TABLE viejo RENAME TO
+                                        nuevo
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ Importante</h3>
+                        <p style="font-size: 16px; margin: 10px 0;">
+                            • Verifica cada cambio con <code>\d tabla</code>
+                            antes de continuar<br>
+                            • No se pueden agregar NOT NULL a columnas con datos
+                            NULL existentes<br>
+                            • Al renombrar tabla, las FK se actualizan
+                            automáticamente
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">7</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: TEORÍA DROP Y TRUNCATE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">DROP y TRUNCATE</div>
+                    <h1>Eliminar Tablas y Datos</h1>
+                </div>
+                <div class="content">
+                    <h2>Diferencias y cuándo usar cada uno</h2>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3
+                                    style="color: white; margin-top: 0;">TRUNCATE
+                                    TABLE</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Vacía la tabla (elimina datos) pero
+                                        mantiene la estructura</strong>
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">TRUNCATE TABLE</span> empleados;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Reinicia secuencias también</span></span>
+<span class="code-line"><span class="code-tag">TRUNCATE TABLE</span> empleados <span class="code-tag">RESTART IDENTITY</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Con tablas relacionadas</span></span>
+<span class="code-line"><span class="code-tag">TRUNCATE TABLE</span> empleados <span class="code-tag">CASCADE</span>;</span></code></pre>
+                                </div>
+                                <div
+                                    style="color: white; font-size: 15px; margin: 15px 0; line-height: 1.8;">
+                                    <strong>Características:</strong><br>
+                                    ✅ Muy rápido (no registra cada fila)<br>
+                                    ✅ Reinicia AUTO_INCREMENT/SERIAL<br>
+                                    ✅ Mantiene la estructura de la tabla<br>
+                                    ❌ No se puede usar WHERE<br>
+                                    ❌ No activa triggers DELETE
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">DELETE
+                                    FROM</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Elimina registros
+                                        específicos</strong>
+                                </p>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Eliminar registros específicos</span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> empleados </span>
+<span class="code-line"><span class="code-tag">WHERE</span> activo = <span class="code-value">false</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Eliminar TODO (equivalente a TRUNCATE pero más lento)</span></span>
+<span class="code-line"><span class="code-tag">DELETE FROM</span> empleados;</span></code></pre>
+                                </div>
+                                <div
+                                    style="color: white; font-size: 15px; margin: 15px 0; line-height: 1.8;">
+                                    <strong>Características:</strong><br>
+                                    ✅ Permite WHERE (selectivo)<br>
+                                    ✅ Activa triggers<br>
+                                    ✅ Se puede hacer ROLLBACK<br>
+                                    ❌ Más lento que TRUNCATE<br>
+                                    ❌ NO reinicia secuencias
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: #e8f4f8; color: #333; border: 1px solid #b8d4e0; margin-bottom: 20px;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">DROP
+                                    TABLE</h3>
+                                <p
+                                    style="color: #333; font-size: 16px; margin: 10px 0;">
+                                    <strong>Elimina la tabla completa
+                                        (estructura + datos)</strong>
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- Eliminar tabla</span>
+<span class="code-line"><span class="code-tag">DROP TABLE</span> empleados;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- Si tiene dependencias, falla</span></span>
+<span class="code-line"><span class="code-comment">-- Usar CASCADE para forzar</span></span>
+<span class="code-line"><span class="code-tag">DROP TABLE</span> empleados <span class="code-tag">CASCADE</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- No dar error si no existe</span></span>
+<span class="code-line"><span class="code-tag">DROP TABLE IF EXISTS</span> empleados;</span></code></pre>
+                                </div>
+                                <div
+                                    style="color: #333; font-size: 15px; margin: 15px 0; line-height: 1.8;">
+                                    <strong>Características:</strong><br>
+                                    ✅ Elimina TODO (datos + estructura)<br>
+                                    ✅ Libera espacio en disco<br>
+                                    ❌ Irreversible (no hay ROLLBACK)<br>
+                                    ❌ Puede fallar por dependencias
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #e8f8f5; color: #333; border: 1px solid #a8e6cf;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">DROP
+                                    CASCADE vs RESTRICT</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- RESTRICT (por defecto)</span>
+<span class="code-line"><span class="code-comment">-- Falla si hay dependencias</span></span>
+<span class="code-line"><span class="code-tag">DROP TABLE</span> libros;</span>
+<span class="code-line"><span class="code-comment">-- ERROR: prestamos depende de libros</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- CASCADE: elimina dependencias</span></span>
+<span class="code-line"><span class="code-tag">DROP TABLE</span> libros <span class="code-tag">CASCADE</span>;</span>
+<span class="code-line"><span class="code-comment">-- Elimina libros Y las FK que apuntan a ella</span></span></code></pre>
+                                </div>
+                                <div class="warning-box"
+                                    style="margin-top: 15px; padding: 10px;">
+                                    <p style="font-size: 14px; margin: 5px 0;">
+                                        ⚠️ <strong>CASCADE solo elimina
+                                            constraints (FK), NO elimina las
+                                            tablas dependientes</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">📊 Comparación Rápida</h3>
+                        <table
+                            style="width: 100%; font-size: 15px; margin-top: 15px;">
+                            <thead>
+                                <tr style="background: rgba(0,0,0,0.1);">
+                                    <th
+                                        style="padding: 10px; text-align: left;">Operación</th>
+                                    <th
+                                        style="padding: 10px; text-align: center;">Datos</th>
+                                    <th
+                                        style="padding: 10px; text-align: center;">Estructura</th>
+                                    <th
+                                        style="padding: 10px; text-align: center;">Velocidad</th>
+                                    <th
+                                        style="padding: 10px; text-align: center;">WHERE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td
+                                        style="padding: 10px;"><strong>DELETE</strong></td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">❌
+                                        Elimina</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">✅
+                                        Mantiene</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">⚠️
+                                        Lento</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">✅
+                                        Sí</td>
+                                </tr>
+                                <tr style="background: rgba(0,0,0,0.05);">
+                                    <td
+                                        style="padding: 10px;"><strong>TRUNCATE</strong></td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">❌
+                                        Elimina TODO</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">✅
+                                        Mantiene</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">✅
+                                        Rápido</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">❌
+                                        No</td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="padding: 10px;"><strong>DROP</strong></td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">❌
+                                        Elimina TODO</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">❌
+                                        Elimina</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">✅
+                                        Rápido</td>
+                                    <td
+                                        style="padding: 10px; text-align: center;">❌
+                                        No</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">8</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: EJERCICIO DROP Y TRUNCATE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Ejercicio Eliminación</div>
+                    <h1>DROP y TRUNCATE en Sistema Biblioteca</h1>
+                </div>
+                <div class="content">
+                    <h2>Eliminar tablas y vaciar datos correctamente</h2>
+
+                    <div class="highlight-box" style="margin-top: 30px;">
+                        <h3 style="color: white; margin-top: 0;">🗑️
+                            Escenario</h3>
+                        <p
+                            style="color: white; font-size: 18px; line-height: 1.8; margin: 15px 0;">
+                            Necesitas realizar diferentes tipos de
+                            eliminaciones: vaciar datos manteniendo estructura
+                            (TRUNCATE),
+                            eliminar tablas completas (DROP), y manejar
+                            dependencias entre tablas con Foreign Keys.
+                        </p>
+                    </div>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">TAREA
+                                    1: TRUNCATE - Vaciar datos</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Situación:</strong> Necesitas
+                                    eliminar TODOS los préstamos para empezar el
+                                    nuevo año,
+                                    pero mantener la tabla para seguir
+                                    registrando.
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li>Primero: SELECT COUNT(*) para ver
+                                        cuántos hay</li>
+                                    <li>Luego: TRUNCATE tabla
+                                        prestamos_libros</li>
+                                    <li>Verificar: SELECT COUNT(*) debe dar
+                                        0</li>
+                                    <li>Verificar: \d tabla debe seguir
+                                        existiendo</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="background: rgba(255,255,255,0.2); margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: white; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>TRUNCATE vs
+                                            DELETE:</strong><br>
+                                        • TRUNCATE: más rápido, reinicia
+                                        secuencias<br>
+                                        • DELETE: más lento, no reinicia
+                                        secuencias
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">TAREA
+                                    2: DROP - Tabla sin dependencias</h3>
+                                <p
+                                    style="color: white; font-size: 16px; margin: 10px 0;">
+                                    <strong>Situación:</strong> La tabla
+                                    prestamos_libros ya no se usa. Elimínala
+                                    completamente.
+                                </p>
+                                <ul
+                                    style="color: white; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li>Verificar que no tiene datos: SELECT
+                                        COUNT(*)</li>
+                                    <li>Eliminar tabla: DROP TABLE
+                                        prestamos_libros;</li>
+                                    <li>Verificar eliminación: \dt (no debe
+                                        aparecer)</li>
+                                    <li>Intentar SELECT: debe dar error
+                                        "tabla no existe"</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="background: rgba(255,255,255,0.2); margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: white; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Pista:</strong> Esta tabla no
+                                        tiene hijos (nadie depende de ella), se
+                                        puede eliminar directamente
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: #e8f4f8; color: #333; border: 1px solid #b8d4e0; margin-bottom: 20px;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">TAREA
+                                    3: DROP CASCADE - Con dependencias</h3>
+                                <p
+                                    style="color: #333; font-size: 16px; margin: 10px 0;">
+                                    <strong>Situación:</strong> Necesitas
+                                    eliminar la tabla "libros" pero tiene
+                                    dependencias (prestamos_libros
+                                    tiene FK hacia libros).
+                                </p>
+                                <ul
+                                    style="color: #333; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>Opción 1 - RESTRICT
+                                            (segura):</strong> DROP TABLE
+                                        libros;<br>
+                                        <span style="font-size: 13px;">→ Dará
+                                            error si hay
+                                            dependencias</span></li>
+                                    <li><strong>Opción 2 - CASCADE
+                                            (peligrosa):</strong> DROP TABLE
+                                        libros CASCADE;<br>
+                                        <span style="font-size: 13px;">→ Elimina
+                                            libros Y la FK en
+                                            prestamos_libros</span></li>
+                                </ul>
+                                <div class="note-box"
+                                    style="margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: #333; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Importante:</strong> CASCADE
+                                        solo elimina la FK, NO elimina la tabla
+                                        prestamos_libros
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #e8f8f5; color: #333; border: 1px solid #a8e6cf; margin-bottom: 20px;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">TAREA
+                                    4: DROP en orden correcto</h3>
+                                <p
+                                    style="color: #333; font-size: 16px; margin: 10px 0;">
+                                    <strong>Situación:</strong> Eliminar TODO el
+                                    sistema de biblioteca en el orden correcto
+                                    sin usar CASCADE.
+                                </p>
+                                <ul
+                                    style="color: #333; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li><strong>Orden correcto:</strong></li>
+                                    <li>1. DROP TABLE prestamos_libros;
+                                        (hija)</li>
+                                    <li>2. DROP TABLE libros; (hija de
+                                        autores)</li>
+                                    <li>3. DROP TABLE autores; (padre sin
+                                        dependencias)</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: #333; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Regla:</strong> Siempre
+                                        eliminar hijos antes que padres
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #ffe8f5; color: #333; border: 1px solid #ffc1e3;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">TAREA
+                                    5: DROP IF EXISTS</h3>
+                                <p
+                                    style="color: #333; font-size: 16px; margin: 10px 0;">
+                                    <strong>Situación:</strong> Crear un script
+                                    de limpieza que no falle si las tablas no
+                                    existen.
+                                </p>
+                                <ul
+                                    style="color: #333; font-size: 15px; margin: 10px 0; line-height: 1.6;">
+                                    <li>DROP TABLE IF EXISTS
+                                        prestamos_libros;</li>
+                                    <li>DROP TABLE IF EXISTS libros;</li>
+                                    <li>DROP TABLE IF EXISTS autores;</li>
+                                </ul>
+                                <div class="note-box"
+                                    style="margin-top: 15px; padding: 10px;">
+                                    <p
+                                        style="color: #333; font-size: 14px; margin: 5px 0;">
+                                        💡 <strong>Ventaja:</strong> Puedes
+                                        ejecutar el script múltiples veces sin
+                                        errores
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">⚠️ PELIGRO -
+                            Irreversible</h3>
+                        <p style="font-size: 16px; margin: 10px 0;">
+                            • TRUNCATE y DROP son PERMANENTES<br>
+                            • No hay ROLLBACK después de ejecutar<br>
+                            • Siempre hacer backup antes de DROP<br>
+                            • Verificar con SELECT antes de TRUNCATE
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">9</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: BUENAS PRÁCTICAS DDL -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Buenas Prácticas</div>
+                    <h1>Reglas Esenciales DDL</h1>
+                </div>
+                <div class="content">
+                    <h2>Cómo trabajar profesionalmente con estructura de
+                        datos</h2>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">1.
+                                    Nomenclatura consistente</h3>
+                                <ul
+                                    style="color: white; font-size: 15px; line-height: 1.8;">
+                                    <li>Tablas: plural, minúsculas,
+                                        snake_case<br>
+                                        <code
+                                            style="background: rgba(0,0,0,0.3); padding: 2px 6px;">empleados,
+                                            detalle_pedido</code></li>
+                                    <li>Columnas: singular, descriptivas<br>
+                                        <code
+                                            style="background: rgba(0,0,0,0.3); padding: 2px 6px;">nombre,
+                                            fecha_contrato</code></li>
+                                    <li>PK: siempre "id"</li>
+                                    <li>FK: tabla_singular_id<br>
+                                        <code
+                                            style="background: rgba(0,0,0,0.3); padding: 2px 6px;">cliente_id,
+                                            producto_id</code></li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">2.
+                                    Constraints con nombres</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-comment">-- ❌ MAL: Sin nombre</span>
+<span class="code-line"><span class="code-tag">FOREIGN KEY</span> (autor_id) </span>
+<span class="code-line">    <span class="code-tag">REFERENCES</span> autores(id)</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">-- ✅ BIEN: Con nombre descriptivo</span></span>
+<span class="code-line"><span class="code-tag">CONSTRAINT</span> fk_libro_autor</span>
+<span class="code-line">    <span class="code-tag">FOREIGN KEY</span> (autor_id)</span>
+<span class="code-line">    <span class="code-tag">REFERENCES</span> autores(id)</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #e8f4f8; color: #333; border: 1px solid #b8d4e0; margin-bottom: 20px;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">3.
+                                    Siempre usar PRIMARY KEY</h3>
+                                <p
+                                    style="color: #333; font-size: 15px; margin: 10px 0;">
+                                    Toda tabla debe tener PK, preferentemente
+                                    SERIAL.
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line">id <span class="code-tag">SERIAL PRIMARY KEY</span></span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #e8f8f5; color: #333; border: 1px solid #a8e6cf;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">4.
+                                    NOT NULL en campos críticos</h3>
+                                <p
+                                    style="color: #333; font-size: 15px; margin: 10px 0;">
+                                    Columnas importantes siempre NOT NULL.
+                                </p>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line">nombre <span class="code-tag">VARCHAR</span>(100) <span class="code-tag">NOT NULL</span>,</span>
+<span class="code-line">email <span class="code-tag">VARCHAR</span>(150) <span class="code-tag">NOT NULL</span>,</span>
+<span class="code-line">rut <span class="code-tag">VARCHAR</span>(12) <span class="code-tag">NOT NULL</span></span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="card"
+                                style="background: #ffe8f5; color: #333; border: 1px solid #ffc1e3; margin-bottom: 20px;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">5.
+                                    DEFAULT para valores comunes</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line">activo <span class="code-tag">BOOLEAN DEFAULT</span> <span class="code-value">true</span>,</span>
+<span class="code-line">fecha_registro <span class="code-tag">DATE DEFAULT CURRENT_DATE</span>,</span>
+<span class="code-line">cantidad <span class="code-tag">INTEGER DEFAULT</span> 1</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: #f0e8ff; color: #333; border: 1px solid #d4c5f9; margin-bottom: 20px;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">6.
+                                    CHECK para validaciones</h3>
+                                <div class="code-block"
+                                    style="margin-top: 10px;">
+                                    <pre><code class="code-line">edad <span class="code-tag">INTEGER CHECK</span> (edad >= 18),</span>
+<span class="code-line">precio <span class="code-tag">NUMERIC CHECK</span> (precio > 0),</span>
+<span class="code-line">stock <span class="code-tag">INTEGER CHECK</span> (stock >= 0)</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">7.
+                                    Documentar con comentarios</h3>
+                                <div class="code-block"
+                                    style="background: rgba(0,0,0,0.3); margin-top: 10px;">
+                                    <pre><code class="code-line"><span class="code-tag">COMMENT ON TABLE</span> empleados IS </span>
+<span class="code-line">    <span class="code-value">'Tabla de empleados activos'</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-tag">COMMENT ON COLUMN</span> empleados.rut IS </span>
+<span class="code-line">    <span class="code-value">'RUT formato: 12345678-9'</span>;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none;">
+                                <h3 style="color: white; margin-top: 0;">8.
+                                    Scripts versionados</h3>
+                                <ul
+                                    style="color: white; font-size: 15px; line-height: 1.8;">
+                                    <li>Usar control de versiones (Git)</li>
+                                    <li>Scripts incrementales numerados<br>
+                                        <code
+                                            style="background: rgba(0,0,0,0.3); padding: 2px 6px;">001_crear_tablas.sql</code><br>
+                                        <code
+                                            style="background: rgba(0,0,0,0.3); padding: 2px 6px;">002_agregar_columnas.sql</code></li>
+                                    <li>Nunca modificar scripts ejecutados</li>
+                                    <li>Siempre crear nuevos scripts</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h3 style="margin-top: 0;">🔴 NUNCA hagas esto</h3>
+                        <p style="font-size: 16px; margin: 10px 0;">
+                            • ALTER/DROP en producción sin backup<br>
+                            • Cambiar tipos de datos sin verificar
+                            compatibilidad<br>
+                            • DROP CASCADE sin entender el impacto<br>
+                            • Crear tablas sin PRIMARY KEY<br>
+                            • Usar nombres genéricos (data, info, tmp)
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">10</div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11: RESUMEN Y CIERRE -->
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-number">Cierre</div>
+                    <h1>Resumen General DDL</h1>
+                </div>
+                <div class="content">
+                    <h2>Conceptos clave aprendidos</h2>
+
+                    <div class="two-columns" style="margin-top: 40px;">
+                        <div>
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">📝
+                                    CREATE TABLE</h3>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8;">
+                                    <li>Crear tablas con estructura
+                                        completa</li>
+                                    <li>Tipos de datos (INTEGER, VARCHAR, DATE,
+                                        etc.)</li>
+                                    <li>PRIMARY KEY para identificar
+                                        registros</li>
+                                    <li>FOREIGN KEY para relaciones</li>
+                                    <li>CHECK, UNIQUE, NOT NULL, DEFAULT</li>
+                                    <li>Orden de creación según
+                                        dependencias</li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border: none; margin-bottom: 20px;">
+                                <h3 style="color: white; margin-top: 0;">🔧
+                                    ALTER TABLE</h3>
+                                <ul
+                                    style="color: white; font-size: 16px; line-height: 1.8;">
+                                    <li>ADD COLUMN: Agregar columnas nuevas</li>
+                                    <li>DROP COLUMN: Eliminar columnas</li>
+                                    <li>ALTER COLUMN TYPE: Cambiar tipos</li>
+                                    <li>ADD/DROP CONSTRAINT: Gestionar
+                                        reglas</li>
+                                    <li>RENAME: Cambiar nombres</li>
+                                    <li>SET/DROP DEFAULT: Valores por
+                                        defecto</li>
+                                </ul>
+                            </div>
+
+                            <div class="card"
+                                style="background: #e8f4f8; color: #333; border: 1px solid #b8d4e0;">
+                                <h3 style="color: #2c3e50; margin-top: 0;">🗑️
+                                    DROP y TRUNCATE</h3>
+                                <ul
+                                    style="color: #333; font-size: 16px; line-height: 1.8;">
+                                    <li><strong>TRUNCATE:</strong> Vacía datos,
+                                        mantiene estructura</li>
+                                    <li><strong>DELETE:</strong> Elimina
+                                        selectivo con WHERE</li>
+                                    <li><strong>DROP:</strong> Elimina tabla
+                                        completa</li>
+                                    <li><strong>CASCADE:</strong> Fuerza
+                                        eliminación con dependencias</li>
+                                    <li><strong>RESTRICT:</strong> Bloquea si
+                                        hay dependencias</li>
+                                    <li>Orden: hijos primero, padres
+                                        después</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="highlight-box"
+                                style="margin-bottom: 30px;">
+                                <h3 style="color: white; margin-top: 0;">🎯
+                                    Comparación Rápida</h3>
+                                <div
+                                    style="color: white; font-size: 16px; line-height: 2; margin: 15px 0;">
+                                    <strong>CREATE TABLE:</strong> Crea
+                                    estructura nueva<br>
+                                    <strong>ALTER TABLE:</strong> Modifica
+                                    estructura existente<br>
+                                    <strong>DROP TABLE:</strong> Elimina tabla
+                                    completa<br>
+                                    <strong>TRUNCATE:</strong> Vacía datos,
+                                    mantiene tabla<br>
+                                    <strong>DELETE:</strong> Elimina datos
+                                    selectivos
+                                </div>
+                            </div>
+
+                            <div class="success-box">
+                                <h3 style="margin-top: 0;">✅ Buenas Prácticas
+                                    Esenciales</h3>
+                                <div
+                                    style="font-size: 16px; line-height: 2; margin: 10px 0;">
+                                    ✓ Nomenclatura consistente (snake_case)<br>
+                                    ✓ Siempre usar PRIMARY KEY<br>
+                                    ✓ Nombrar constraints descriptivamente<br>
+                                    ✓ NOT NULL en campos críticos<br>
+                                    ✓ DEFAULT para valores comunes<br>
+                                    ✓ CHECK para validaciones<br>
+                                    ✓ Scripts versionados en Git<br>
+                                    ✓ Backup antes de ALTER/DROP
+                                </div>
+                            </div>
+
+                            <div class="note-box" style="margin-top: 30px;">
+                                <h3 style="margin-top: 0;">🔍 Comandos de
+                                    Verificación</h3>
+                                <div
+                                    style="font-size: 15px; margin: 10px 0; line-height: 1.8;">
+                                    <code>\dt</code> - Listar tablas<br>
+                                    <code>\d nombre_tabla</code> - Ver
+                                    estructura<br>
+                                    <code>SELECT * FROM tabla;</code> - Ver
+                                    datos<br>
+                                    <code>SELECT COUNT(*) FROM tabla;</code> -
+                                    Contar registros
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 40px;">
+                        <h3 style="color: white; margin-top: 0;">🚀 Próximos
+                            Pasos</h3>
+                        <p
+                            style="color: white; font-size: 18px; margin: 10px 0; line-height: 1.8;">
+                            <strong>Práctica:</strong> Ejecuta los ejercicios de
+                            biblioteca en tu BD<br>
+                            <strong>Experimenta:</strong> Crea tus propias
+                            tablas con constraints<br>
+                            <strong>Documenta:</strong> Escribe scripts SQL
+                            versionados<br>
+                            <strong>Repasa:</strong> Revisa las diferencias
+                            entre DROP/TRUNCATE/DELETE<br><br>
+                            <em>Dominar DDL es fundamental para diseñar bases de
+                                datos robustas y escalables.
+                                La estructura correcta desde el inicio evita
+                                problemas futuros.</em>
+                        </p>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 50px;">
+                        <h2
+                            style="color: var(--color-primary); font-size: 32px;">¡Excelente
+                            trabajo! 🎉</h2>
+                        <p
+                            style="font-size: 20px; color: #666; margin-top: 20px;">
+                            Data Definition Language
+                        </p>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <img src="/sustantiva.png" alt="Bootcamp"
+                        class="footer-logo">
+                    <div class="page-number">11</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="navigation">
+            <button id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+            <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+
+        <script src="./ESTRUCTURA DE DATOS RELACIONALES.js"></script>
+    </body>
+</html>
